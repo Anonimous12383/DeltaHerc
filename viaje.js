@@ -27,3 +27,26 @@ db.addEventListener('click',function(e){e.stopPropagation();setDD(!dd.classList.
 document.addEventListener('click',function(){setDD(false)});
 addEventListener('keydown',function(e){if(e.key==='Escape')setDD(false)});
 })();
+
+for (const scene of document.querySelectorAll('.scene')) {
+  const label = scene.querySelector('strong');
+  const original = label.textContent;
+  const reset = () => {
+    scene.style.removeProperty('--mx');
+    scene.style.removeProperty('--my');
+  };
+  scene.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = scene.getBoundingClientRect();
+    scene.style.setProperty('--mx', (event.clientX-r.left-r.width/2)*.1+'px');
+    scene.style.setProperty('--my', (event.clientY-r.top-r.height/2)*.1+'px');
+  });
+  scene.addEventListener('pointerleave', reset);
+  function expand(on) {
+    reset();
+    scene.setAttribute('aria-pressed', String(on));
+    label.textContent = on ? 'Volver a la órbita' : original;
+  }
+  scene.addEventListener('click', () => expand(scene.getAttribute('aria-pressed') !== 'true'));
+  scene.addEventListener('keydown', e => { if (e.key === 'Escape') expand(false); });
+}

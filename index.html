@@ -2,11 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Delta Herc · Equipo NASA HERC</title>
-<meta name="description" content="Sitio web del equipo estudiantil Delta Herc, que compite en el NASA Human Exploration Rover Challenge. Un viaje de scroll por el sistema solar donde cada planeta es una subdivisión del equipo: diseño, marketing, STEAM, seguridad, documentación y finanzas. Fondo espacial en azul y rojo.">
+<title>Delta HERC · Equipo NASA HERC</title>
+<meta name="description" content="Somos estudiantes del Colegio APEC Fernando Arturo de Meriño, en Santo Domingo. Estamos construyendo un rover para el Human Exploration Rover Challenge de la NASA.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Figtree:wght@400;600&display=swap">
-<link rel="stylesheet" href="estilos.css?v=orbita4">
+<link rel="stylesheet" href="estilos.css?v=rover27">
 </head>
 <body>
 <div id="bar"></div>
@@ -14,7 +14,7 @@
 <header>
  <a class="logo" href="#inicio"><span class="brand"><img alt="Delta HERC" src="logo.webp"></span></a>
  <nav id="nav">
-  <a href="#inicio">Inicio</a><a href="#equipo">Misión</a>
+  <a href="#inicio">Inicio</a><a href="#equipo">Misión</a><a href="#rover">Rover</a>
   <div class="dd" id="dd">
    <button id="ddb" aria-haspopup="true" aria-expanded="false">Equipos <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
    <div class="menu" role="menu">
@@ -38,23 +38,46 @@
 <div class="flight"><img src="capsula.webp" alt=""></div>
 <div class="intro"><div class="mission">NASA HERC &nbsp; / &nbsp; REPÚBLICA DOMINICANA</div>
 <h1>DELTA HERC</h1>
-<p>Somos uno de los equipos estudiantiles dominicanos que diseña y construye un rover para el Human Exploration Rover Challenge y la Human Powered Vehicle Challenge de la NASA.</p>
-<a class="launch" href="#equipo">Explorar la misión <span>↓</span></a></div>
-</section><section id="equipo" class="hero">
+<p>Somos estudiantes del Colegio APEC Fernando Arturo de Meriño, en Santo Domingo. Estamos construyendo un rover para el Human Exploration Rover Challenge de la NASA.</p>
+<a class="launch" href="#rover">Ver cómo vamos <span>↓</span></a></div>
+</section><div id="rover" aria-labelledby="estado" role="region">
+  <div class="schedule">
+    <div class="status">
+      <div><p class="sub">NUESTRO ROVER</p><h2 id="estado">En construcción</h2>
+      <p id="meta"></p></div>
+      <div class="clock" role="timer" aria-label="Tiempo restante">
+        <span><b>–</b>días</span><span><b>–</b>horas</span><span><b>–</b>minutos</span><span><b>–</b>segundos</span>
+      </div>
+    </div>
+    <div class="road">
+      <div class="track"><div class="elapsed"></div>
+      <svg class="buggy" viewBox="0 0 76 46" aria-hidden="true" stroke="#eef5ff" stroke-width="2.4" fill="#071431" stroke-linejoin="round">
+      <path d="M9 29L16 19H27L33 10H50L58 18L68 21V30H9Z" fill="#2155bb"/>
+      <path d="M32 18L35 13H48L52 18Z" fill="#06132f" stroke="none"/>
+      <path d="M20 18V3" stroke="#ff4b52"/><path d="M21 3h13l-3 3 3 3H21Z" stroke="none" fill="#ff4b52"/>
+      <path d="M15 34L26 26L38 34L50 26L61 34" fill="none"/>
+      <circle cx="15" cy="35" r="7"/><circle cx="38" cy="35" r="7"/><circle cx="61" cy="35" r="7"/></svg></div>
+      <div class="stops" aria-label="Plan de trabajo por mes"></div>
+    </div>
+    <p id="story" aria-live="polite"></p>
+    <a class="follow" href="diseno.html">Conoce a quienes lo construyen →</a>
+  </div>
+</div>
+<section id="equipo" class="hero">
  <div class="txt">
   <p class="sub">Colegio APEC Fernando Arturo de Meriño · República Dominicana</p>
-  <h2>La tripulación</h2>
-  <p>Fuimos seleccionados por la NASA para el Human Exploration Rover Challenge. Diseñamos, construimos y probamos un rover, como en una misión real.</p>
-  <p>Seis equipos trabajan juntos para que el rover pase del primer boceto a la pista de pruebas.</p>
+  <h2>Quiénes somos</h2>
+  <p>La NASA nos seleccionó para participar en HERC. Ahora viene el reto. ¿Cómo construimos un vehículo que pueda pasar por encima de obstáculos sin quedarse a mitad de camino?</p>
+  <p>Somos seis equipos. Cuando cambia una pieza, también hay que revisar el presupuesto, actualizar los planos y pensar cómo probarla de forma segura.</p>
   <a class="btn" href="diseno.html">Conocer los equipos →</a>
  </div>
- <div class="stage"><img class="planet team" data-sp="0.08" alt="Integrantes del equipo Delta Herc reunidos" src="tripulacion.png"><div class="moon"></div></div>
+ <div class="stage"><img class="planet team" data-sp="0.08" alt="Integrantes del equipo Delta HERC reunidos" src="tripulacion.png"><div class="moon"></div></div>
  
 </section></main>
 
 <div class="cta" id="contacto">
- <h2>Hablemos de la misión</h2>
- <p>¿Representas un colegio, una empresa o una institución? Escríbenos para una charla, una alianza o un patrocinio.</p>
+ <h2>¿Quieres colaborar?</h2>
+ <p>Si quieres llevar una actividad STEAM a tu colegio o apoyarnos con materiales para el rover, escríbenos.</p>
  <a class="btn" href="mailto:deltahec26@gmail.com">Contáctanos</a>
 </div>
 
@@ -70,13 +93,13 @@
   <div>
    <h3>Contacto</h3>
    <ul>
-    <li><a href="mailto:deltaherc26@gmail.com">deltaherc26@gmail.com</a></li>
+    <li><a href="mailto:deltahec26@gmail.com">deltahec26@gmail.com</a></li>
     <li>Colegio APEC Fernando Arturo de Meriño</li>
     <li>Santo Domingo, República Dominicana</li>
    </ul>
   </div>
  </div>
- <div class="legal"><span>© 2026 Equipo Delta Herc</span><span>Proyecto educativo STEAM · NASA HERC</span></div>
+ <div class="legal"><span>© 2026 Equipo Delta HERC</span><span>Proyecto educativo STEAM · NASA HERC</span></div>
 </footer>
 
-<script src="viaje.js?v=orbita4"></script></body></html>
+<script src="viaje.js?v=rover27"></script></body></html>

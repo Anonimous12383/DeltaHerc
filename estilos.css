@@ -183,3 +183,27 @@ section .txt{min-width:0}.mission{letter-spacing:.1em}
 .scene .world{mix-blend-mode:screen;filter:none}
 .scene .world img{aspect-ratio:1;object-fit:contain;mask-image:radial-gradient(ellipse,#000 68%,transparent 73%)}
 footer .creditos{max-width:68rem;margin:1.5rem auto 0;font-size:13px}
+
+#rover{scroll-margin-top:52px;padding:clamp(60px,8vw,120px) 7vw;background:linear-gradient(110deg,#07133c96,#08123040);border-block:1px solid #7aa2ff29}
+.schedule{max-width:1140px;margin:auto}
+.status{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.status .sub{letter-spacing:.22em;font:600 12px Figtree,sans-serif;color:#9ebaff}
+#estado{font-size:clamp(23px,2.5vw,38px);margin:10px 0}
+#meta{margin:0}
+.clock{display:flex;gap:clamp(14px,2vw,36px);text-align:center;color:#b8c6eb;font-size:14px}
+.clock b{display:block;font:500 clamp(30px,3.7vw,56px) Orbitron,monospace;line-height:1.25;color:#fff;min-width:2.05ch}
+.clock span:last-child b{color:#96baff}
+.road{position:relative;margin:90px 0 30px}
+.track{height:3px;background:#364771;position:relative;margin-inline:10%}
+.elapsed{height:100%;width:var(--at,0%);background:linear-gradient(90deg,#276bff,#b7dcff);box-shadow:0 0 10px #4f8bff}
+.buggy{position:absolute;width:clamp(44px,6vw,74px);left:var(--at,0%);bottom:1px;transform:translateX(-50%)}
+.stops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.stops button{position:relative;background:none;border:0;color:#a8b6d9;padding:22px 0 8px;cursor:pointer;font:600 16px Figtree,sans-serif}
+.stops button:before{position:absolute;content:"";background:#0a1433;width:9px;height:9px;border:2px solid #7d94c8;left:50%;transform:translateX(-50%) rotate(45deg);top:-8px}
+.stops button[aria-current]:before{background:#ff404c;border-color:#ff8088;box-shadow:0 0 12px #ff404c99}
+.stops button:hover,.stops button[aria-pressed=true]{color:white}
+.stops button[aria-pressed=true]{text-decoration:underline;text-underline-offset:7px;text-decoration-color:#709cff}
+#story{border-left:2px solid #5389ff;padding-left:18px;max-width:720px;color:#dce6ff;min-height:3.3em}
+.follow{color:#a9c6ff;text-decoration:none;font-weight:600}
+.follow:hover{text-decoration:underline}
+@media(max-width:820px){#rover{padding-inline:6vw}.clock{width:100%;max-width:450px;justify-content:space-between;gap:3px;font-size:12px}.clock b{font-size:clamp(23px,7vw,36px)}.road{margin:65px 0 22px}.stops button{font-size:13px}nav>a,#ddb,nav>a:last-child{padding-inline:3px;font-size:clamp(8px,2.4vw,11px)}.menu{right:-50px}}

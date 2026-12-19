@@ -14,7 +14,7 @@ const bar=document.querySelector('#bar'), active=document.querySelector('main se
 function tick(){
 bar.style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%';
 document.body.classList.toggle('away',scrollY>60);
-let id=active==='inicio' && scrollY>innerHeight*.6?'equipo':active;
+let id=active; if(active==='inicio') for(const key of ['rover','equipo','contacto']) if(document.getElementById(key).getBoundingClientRect().top<innerHeight*.42) id=key;
 for(let a of document.querySelectorAll('nav a'))a.classList.toggle('on',(active==='inicio' && a.hash==='#'+id) || a.getAttribute('href')===active+'.html');
 document.querySelector('#ddb').classList.toggle('on',active!=='inicio');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let a of document.querySelectorAll('.planet')){
@@ -49,4 +49,54 @@ for (const scene of document.querySelectorAll('.scene')) {
   }
   scene.addEventListener('click', () => expand(scene.getAttribute('aria-pressed') !== 'true'));
   scene.addEventListener('keydown', e => { if (e.key === 'Escape') expand(false); });
+}
+
+// Plan del rover. Fechas locales de Santo Domingo, en formato AAAA-MM-DD.
+const metaRover = '2027-04-01';
+const planRover = [
+ ['2026-12-18','Dic','Diseño','¿Qué piezas necesitamos fabricar y cuáles podemos conseguir aquí? Empezamos por revisar los planos y la lista de materiales.'],
+ ['2027-01-01','Ene','Fabricación','Queremos llevar los planos al taller y comprobar las medidas de las piezas antes de unirlas.'],
+ ['2027-02-01','Feb','Montaje','El siguiente paso es armar el chasis, montar las ruedas y comprobar que podamos girar y frenar sin problemas.'],
+ ['2027-03-01','Mar','Pruebas','La idea es probar el rover en terreno irregular, anotar dónde se atasca y volver al taller con una lista de ajustes.'],
+ [metaRover,'Abr','Meta de abril','Nuestro objetivo es tener el rover armado y probado. Aquí compartiremos cómo nos fue.']
+].map(([date,month,title,text])=>({time: Date.parse(date+'T00:00:00-04:00'),month,title,text}));
+function tiempoRover(now){
+ const start=planRover[0].time, end=planRover[4].time;
+ const seconds=Math.max(0,Math.ceil((end-now)/1000));
+ const step=Math.max(0,planRover.filter(item=>now>=item.time).length-1);
+ const next=planRover[step+1], here=planRover[step].time;
+ const fraction=next?Math.max(0,(now-here)/(next.time-here)):0;
+ return {step,position:25*(step+fraction),parts:[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60]};
+}
+const panel=document.querySelector('#rover');
+if(panel){
+ const digits=panel.querySelectorAll('.clock b');
+ const date=new Intl.DateTimeFormat('es-DO',{day:'numeric',month:'long',year:'numeric',timeZone:'America/Santo_Domingo'}).format(planRover[4].time);
+ let last=-1;
+ function show(i){
+   const item=planRover[i];
+   panel.querySelector('#story').textContent=item.title+' · '+item.text;
+   buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+ }
+ const buttons=planRover.map((item,i)=>{
+   const b=document.createElement('button');
+   b.textContent=['18 dic','Ene','Feb','Mar','Abr'][i];
+   b.setAttribute('aria-label',item.month+' · '+item.title);
+   b.addEventListener('click',()=>show(i));
+   panel.querySelector('.stops').append(b);
+   return b;
+ });
+ function update(){
+   const {step,position,parts}=tiempoRover(Date.now());
+   panel.style.setProperty('--at',position+'%');
+   digits.forEach((b,i)=>{const val=String(parts[i]).padStart(2,'0');if(b.textContent!==val)b.textContent=val});
+   if(step!==last){
+     last=step;
+     buttons.forEach((b,i)=>i===step?b.setAttribute('aria-current','date'):b.removeAttribute('aria-current'));
+     panel.querySelector('#estado').textContent=step===4?'Nuestro rover':'En construcción';
+     panel.querySelector('#meta').textContent=step===4?'Fin del calendario previsto · '+date:'Cuenta regresiva al '+date;
+     show(step);
+   }
+ }
+ update();setInterval(update,1000);
 }

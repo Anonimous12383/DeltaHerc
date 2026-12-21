@@ -5,8 +5,7 @@
 <title>STEAM · Delta HERC</title>
 <meta name="description" content="En nuestra jornada «De la NASA a tu vida diaria», otros estudiantes se animan a construir y probar sus propias ideas. Al final les preguntamos qué harían distinto si pudieran empezar de nuevo.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Figtree:wght@400;600&display=swap">
-<link rel="stylesheet" href="estilos.css?v=rover27">
+<link rel="stylesheet" href="estilos.css?v=deltaherc-dic21">
 </head>
 <body class="department">
 <div id="bar"></div>
@@ -38,20 +37,45 @@
   <p class="sub">Saturno</p>
   <h1>STEAM</h1>
   <p>En nuestra jornada «De la NASA a tu vida diaria», otros estudiantes se animan a construir y probar sus propias ideas. Al final les preguntamos qué harían distinto si pudieran empezar de nuevo.</p>
-  <div class="chips"><span>Divulgación</span><span>Misiones prácticas</span><span>Encuestas de impacto</span></div><div class="jump"><a href="index.html">← Inicio</a><a href="seguridad.html">Seguridad →</a></div>
+  <div class="topics">
+   <div class="chips" role="group" aria-label="Actividades del equipo">
+    <button type="button" id="tema0" aria-expanded="false" aria-controls="detalle0">Divulgación</button>
+    <button type="button" id="tema1" aria-expanded="false" aria-controls="detalle1">Misiones prácticas</button>
+    <button type="button" id="tema2" aria-expanded="false" aria-controls="detalle2">Encuestas de impacto</button>
+   </div>
+   <div class="info"><div class="info-inner">
+    <p role="region" aria-labelledby="tema0" id="detalle0" aria-hidden="true" inert>En «De la NASA a tu vida diaria» partimos de preguntas cercanas. ¿Por qué una bicicleta avanza con facilidad sobre el asfalto y cuesta tanto moverla en la arena? Esa misma pregunta nos ayuda a hablar de las ruedas del rover.</p>
+    <p role="region" aria-labelledby="tema1" id="detalle1" aria-hidden="true" inert>Un ejemplo de reto es construir una rampa con cartón. Cada grupo puede probar distintas inclinaciones y comparar cuál requiere menos esfuerzo para subir la misma carga.</p>
+    <p role="region" aria-labelledby="tema2" id="detalle2" aria-hidden="true" inert>Al terminar la actividad, preguntamos qué pudieron explicar con sus propias palabras y en qué parte se trabaron. Sus respuestas nos ayudan a preparar la siguiente visita.</p>
+   </div></div>
+  </div>
+  <div class="jump"><a href="index.html">← Inicio</a><a href="seguridad.html">Seguridad →</a></div>
  </div>
  <div class="stage">
- <button type="button" class="scene" aria-pressed="false">
-  <span class="world"><img src="nasa-02.png" alt="Saturno" draggable="false"></span>
-  <span class="tool"><img src="lab-color.png" alt="Matraz" draggable="false"></span>
-  <strong>Ampliar matraz</strong>
- </button>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+   <filter id="transparentSky" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 4 4 0 -0.24"/>
+   </filter>
+  </defs></svg>
+  <div class="scene">
+  <span class="world"><img src="saturno-cassini.png" alt="Saturno" draggable="false"></span>
+  <span class="tool"><img src="microscopio.png" alt="Microscopio de laboratorio" draggable="false"></span>
+  </div>
  </div>
 </section></main><footer>
  <div class="fgrid">
   <div>
    <a class="logo" href="index.html#inicio"><span class="brand"><img alt="Delta HERC" src="logo.webp"></span></a>
    <p>Equipo estudiantil del Colegio APEC Fernando Arturo de Meriño, seleccionado por la NASA para el Human Exploration Rover Challenge (HERC).</p>
+   <div class="social" aria-label="Redes de Delta HERC">
+    <a href="https://www.instagram.com/deltaherc26/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Delta HERC, @deltaherc26">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></svg>Instagram
+    </a>
+    <a href="https://www.tiktok.com/@deltaherc" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Delta HERC, @deltaherc">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.1 2h3.5a5.2 5.2 0 0 0 5 5.1v3.6a9.2 9.2 0 0 1-5-1.6v7A6.8 6.8 0 1 1 10.9 9v3.7a3.2 3.2 0 1 0 2.2 3.1Z"/></svg>TikTok
+    </a>
+   </div>
+
   </div>
   <div>
    <h3>Equipos</h3>
@@ -73,7 +97,7 @@
    </ul>
   </div>
  </div>
- <p class="creditos">Icono de <a href="https://old.3dicons.co/">Vijay Verma · 3dicons (CC0)</a> · <a href="https://images.nasa.gov/details/PIA01364">Imagen planetaria de la NASA</a></p><div class="legal"><span>© 2026 Equipo Delta HERC</span><span>Proyecto educativo STEAM · NASA HERC</span></div>
+ <p class="creditos">Modelo 3D de <a href="https://polyhaven.com/a/industrial_microscope">Poly Haven (CC0)</a> · <a href="https://science.nasa.gov/resource/ringworld-waiting/">Saturno · NASA/JPL/Space Science Institute</a></p><div class="legal"><span>© 2026 Equipo Delta HERC</span><span>Proyecto educativo STEAM · NASA HERC</span></div>
 </footer>
 
-<script src="viaje.js?v=rover27"></script></body></html>
+<script src="viaje.js?v=deltaherc-dic21"></script></body></html>

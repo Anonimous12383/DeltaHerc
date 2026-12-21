@@ -5,8 +5,7 @@
 <title>Documentación · Delta HERC</title>
 <meta name="description" content="Cuando alguien pregunta por qué cambiamos una pieza, la respuesta tiene que estar en la bitácora. Guardamos los planos, anotamos los resultados de las pruebas y con ese material preparamos los informes para la NASA.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Figtree:wght@400;600&display=swap">
-<link rel="stylesheet" href="estilos.css?v=rover27">
+<link rel="stylesheet" href="estilos.css?v=deltaherc-dic21">
 </head>
 <body class="department">
 <div id="bar"></div>
@@ -38,20 +37,45 @@
   <p class="sub">Neptuno</p>
   <h1>Documentación</h1>
   <p>Cuando alguien pregunta por qué cambiamos una pieza, la respuesta tiene que estar en la bitácora. Guardamos los planos, anotamos los resultados de las pruebas y con ese material preparamos los informes para la NASA.</p>
-  <div class="chips"><span>Informes técnicos</span><span>Bitácora</span><span>Entregables NASA</span></div><div class="jump"><a href="index.html">← Inicio</a><a href="finanzas.html">Finanzas →</a></div>
+  <div class="topics">
+   <div class="chips" role="group" aria-label="Actividades del equipo">
+    <button type="button" id="tema0" aria-expanded="false" aria-controls="detalle0">Informes técnicos</button>
+    <button type="button" id="tema1" aria-expanded="false" aria-controls="detalle1">Bitácora</button>
+    <button type="button" id="tema2" aria-expanded="false" aria-controls="detalle2">Entregables NASA</button>
+   </div>
+   <div class="info"><div class="info-inner">
+    <p role="region" aria-labelledby="tema0" id="detalle0" aria-hidden="true" inert>Explicamos por qué elegimos un diseño y qué pruebas respaldan cada decisión. Cuando comparamos dos piezas, incluimos las medidas y los resultados junto a los planos.</p>
+    <p role="region" aria-labelledby="tema1" id="detalle1" aria-hidden="true" inert>Cada entrada reúne la fecha, el objetivo del día, lo que pasó y lo que queda pendiente. Así, cuando volvemos al taller, sabemos dónde retomar el trabajo.</p>
+    <p role="region" aria-labelledby="tema2" id="detalle2" aria-hidden="true" inert>Para el Design Review reunimos los planos y las decisiones de diseño. Para el Operational Readiness Review organizamos las evidencias de las pruebas y la preparación del equipo.</p>
+   </div></div>
+  </div>
+  <div class="jump"><a href="index.html">← Inicio</a><a href="finanzas.html">Finanzas →</a></div>
  </div>
  <div class="stage">
- <button type="button" class="scene" aria-pressed="false">
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+   <filter id="transparentSky" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 4 4 0 -0.24"/>
+   </filter>
+  </defs></svg>
+  <div class="scene">
   <span class="world"><img src="nasa-04.png" alt="Neptuno" draggable="false"></span>
-  <span class="tool"><img src="notebook-color.png" alt="Cuaderno" draggable="false"></span>
-  <strong>Ampliar cuaderno</strong>
- </button>
+  <span class="tool"><img src="bitacora.png" alt="Cuaderno de bitácora abierto" draggable="false"></span>
+  </div>
  </div>
 </section></main><footer>
  <div class="fgrid">
   <div>
    <a class="logo" href="index.html#inicio"><span class="brand"><img alt="Delta HERC" src="logo.webp"></span></a>
    <p>Equipo estudiantil del Colegio APEC Fernando Arturo de Meriño, seleccionado por la NASA para el Human Exploration Rover Challenge (HERC).</p>
+   <div class="social" aria-label="Redes de Delta HERC">
+    <a href="https://www.instagram.com/deltaherc26/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Delta HERC, @deltaherc26">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></svg>Instagram
+    </a>
+    <a href="https://www.tiktok.com/@deltaherc" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Delta HERC, @deltaherc">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.1 2h3.5a5.2 5.2 0 0 0 5 5.1v3.6a9.2 9.2 0 0 1-5-1.6v7A6.8 6.8 0 1 1 10.9 9v3.7a3.2 3.2 0 1 0 2.2 3.1Z"/></svg>TikTok
+    </a>
+   </div>
+
   </div>
   <div>
    <h3>Equipos</h3>
@@ -73,7 +97,7 @@
    </ul>
   </div>
  </div>
- <p class="creditos">Icono de <a href="https://old.3dicons.co/">Vijay Verma · 3dicons (CC0)</a> · <a href="https://images.nasa.gov/details/PIA01492">Imagen planetaria de la NASA</a></p><div class="legal"><span>© 2026 Equipo Delta HERC</span><span>Proyecto educativo STEAM · NASA HERC</span></div>
+ <p class="creditos">Modelo 3D de <a href="https://polyhaven.com/a/binder_notebook">Poly Haven (CC0)</a> · <a href="https://images.nasa.gov/details/PIA01492">Imagen planetaria de la NASA</a></p><div class="legal"><span>© 2026 Equipo Delta HERC</span><span>Proyecto educativo STEAM · NASA HERC</span></div>
 </footer>
 
-<script src="viaje.js?v=rover27"></script></body></html>
+<script src="viaje.js?v=deltaherc-dic21"></script></body></html>

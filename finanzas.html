@@ -5,36 +5,36 @@
 <title>Finanzas · Delta HERC</title>
 <meta name="description" content="Cuando el taller necesita una pieza, averiguamos cuánto cuesta y dónde conseguirla. Comparamos cotizaciones, registramos los aportes y llevamos las cuentas para saber cuánto queda para la próxima compra.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="estilos.css?v=deltaherc-dic21">
+<link rel="stylesheet" href="estilos.css?v=dh-1221c">
+<link rel="icon" href="estrella.svg" type="image/svg+xml">
 </head>
+
 <body class="department">
-<div id="bar"></div>
-<canvas id="sky"></canvas>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<canvas id="sky" aria-hidden="true"></canvas>
 <header>
- <a class="logo" href="index.html#inicio"><span class="brand"><img alt="Delta HERC" src="logo.webp"></span></a>
- <nav id="nav">
-  <a href="index.html#inicio">Inicio</a><a href="index.html#equipo">Misión</a><a href="index.html#rover">Rover</a>
-  <div class="dd" id="dd">
-   <button id="ddb" aria-haspopup="true" aria-expanded="false">Equipos <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
-   <div class="menu" role="menu">
-    <small>Seis equipos, seis planetas</small>
-    <hr>
-    <a href="diseno.html"><i style="background:#e0452e"></i>Diseño y manufactura</a>
-    <a href="marketing.html"><i style="background:#7aa2ff"></i>Marketing</a>
-    <a href="steam.html"><i style="background:#b9ccff"></i>STEAM</a>
-    <a href="seguridad.html"><i style="background:#4f9bf0"></i>Seguridad</a>
-    <a href="documentacion.html"><i style="background:#3a4fe0"></i>Documentación</a>
-    <a href="finanzas.html"><i style="background:#a79bb8"></i>Finanzas</a>
+ <div class="wrap navline">
+  <a class="logo" href="index.html#inicio" aria-label="Delta HERC, inicio"><img src="delta-plata.webp" alt="Delta HERC" width="1080" height="1080"></a>
+  <button id="mobile" type="button" aria-controls="nav" aria-expanded="false">Menú <i></i></button>
+  <nav id="nav" aria-label="Principal">
+   <a href="index.html#inicio">Inicio</a><a href="index.html#rover">Rover</a><a href="index.html#equipo">Misión</a>
+   <div class="dd" id="dd">
+    <button id="ddb" type="button" aria-expanded="false" aria-controls="areas">Equipos <svg class="" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+    <div id="areas" class="menu"><a href="diseno.html"><span>Diseño y manufactura</span><small>Marte</small></a>
+<a href="marketing.html"><span>Marketing</span><small>Júpiter</small></a>
+<a href="steam.html"><span>STEAM</span><small>Saturno</small></a>
+<a href="seguridad.html"><span>Seguridad</span><small>Urano</small></a>
+<a href="documentacion.html"><span>Documentación</span><small>Neptuno</small></a>
+<a href="finanzas.html"><span>Finanzas</span><small>Plutón</small></a></div>
    </div>
-  </div>
-  <a href="index.html#contacto">Contacto</a>
- </nav>
+   <a class="contact" href="index.html#contacto">Contacto <svg class="arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </nav>
+ </div>
 </header>
-
-
-<main><section id="finanzas">
+<main id="contenido">
+<section class="area wrap" id="finanzas">
  <div class="txt">
-  <p class="sub">Plutón</p>
+  <div class="eyebrow">Equipo 06 <span></span> Plutón</div>
   <h1>Finanzas</h1>
   <p>Cuando el taller necesita una pieza, averiguamos cuánto cuesta y dónde conseguirla. Comparamos cotizaciones, registramos los aportes y llevamos las cuentas para saber cuánto queda para la próxima compra.</p>
   <div class="topics">
@@ -49,7 +49,7 @@
     <p role="region" aria-labelledby="tema2" id="detalle2" aria-hidden="true" inert>Registramos tanto los aportes de dinero como los materiales y servicios que recibimos. Si una empresa dona una pieza, la descontamos de la lista de compras para no presupuestarla dos veces.</p>
    </div></div>
   </div>
-  <div class="jump"><a href="index.html">← Inicio</a><a href="diseno.html">Diseño y manufactura →</a></div>
+  
  </div>
  <div class="stage">
  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -57,47 +57,30 @@
     <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 4 4 0 -0.24"/>
    </filter>
   </defs></svg>
-  <div class="scene">
+  <div class="scene"><div class="guide" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 40 40" class="spark"><path fill="currentColor" d="M19 1q1-2 2 0l4 12q.5 1.5 2 2l12 4q2 1 0 2l-12 4q-1.5.5-2 2l-4 12q-1 2-2 0l-4-12q-.5-1.5-2-2L1 21q-2-1 0-2l12-4q1.5-.5 2-2z"/></svg></div>
   <span class="world"><img src="nasa-05.png" alt="Plutón" draggable="false"></span>
   <span class="tool"><img src="caja.png" alt="Caja registradora" draggable="false"></span>
   </div>
  </div>
-</section></main><footer>
- <div class="fgrid">
-  <div>
-   <a class="logo" href="index.html#inicio"><span class="brand"><img alt="Delta HERC" src="logo.webp"></span></a>
-   <p>Equipo estudiantil del Colegio APEC Fernando Arturo de Meriño, seleccionado por la NASA para el Human Exploration Rover Challenge (HERC).</p>
-   <div class="social" aria-label="Redes de Delta HERC">
+</section><div class="wrap jump"><a href="index.html"><svg class="arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> Inicio</a><span>06 / 06</span><a href="diseno.html">Diseño y manufactura <svg class="arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><a class="logo" href="index.html#inicio" aria-label="Delta HERC, inicio"><img src="delta-plata.webp" alt="Delta HERC" width="1080" height="1080"></a><p>Colegio APEC Fernando Arturo de Meriño<br>Santo Domingo, República Dominicana</p><div class="social" aria-label="Redes de Delta HERC">
     <a href="https://www.instagram.com/deltaherc26/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Delta HERC, @deltaherc26">
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></svg>Instagram
     </a>
     <a href="https://www.tiktok.com/@deltaherc" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Delta HERC, @deltaherc">
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.1 2h3.5a5.2 5.2 0 0 0 5 5.1v3.6a9.2 9.2 0 0 1-5-1.6v7A6.8 6.8 0 1 1 10.9 9v3.7a3.2 3.2 0 1 0 2.2 3.1Z"/></svg>TikTok
     </a>
-   </div>
-
+   </div></div>
+   <div><h3>Explorar</h3><a href="index.html#inicio">Inicio</a><a href="index.html#rover">Rover</a><a href="index.html#equipo">Misión</a></div>
+   <div><h3>Contacto</h3><a href="mailto:deltaherc26@gmail.com">deltaherc26@gmail.com <svg class="arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="index.html#inicio">Volver al inicio ↑</a></div>
   </div>
-  <div>
-   <h3>Equipos</h3>
-   <ul>
-    <li><a href="diseno.html">Diseño y manufactura</a></li>
-    <li><a href="marketing.html">Marketing</a></li>
-    <li><a href="steam.html">STEAM</a></li>
-    <li><a href="seguridad.html">Seguridad</a></li>
-    <li><a href="documentacion.html">Documentación</a></li>
-    <li><a href="finanzas.html">Finanzas</a></li>
-   </ul>
-  </div>
-  <div>
-   <h3>Contacto</h3>
-   <ul>
-    <li><a href="mailto:deltaherc26@gmail.com">deltaherc26@gmail.com</a></li>
-    <li>Colegio APEC Fernando Arturo de Meriño</li>
-    <li>Santo Domingo, República Dominicana</li>
-   </ul>
-  </div>
+  <div class="legal"><span>© 2026 Delta HERC</span><p class="creditos">Modelo 3D de <a href="https://polyhaven.com/a/CashRegister_01">Poly Haven (CC0)</a> · <a href="https://images.nasa.gov/details/PIA19952">Imagen planetaria de la NASA</a></p><span>NASA Human Exploration Rover Challenge</span></div>
  </div>
- <p class="creditos">Modelo 3D de <a href="https://polyhaven.com/a/CashRegister_01">Poly Haven (CC0)</a> · <a href="https://images.nasa.gov/details/PIA19952">Imagen planetaria de la NASA</a></p><div class="legal"><span>© 2026 Equipo Delta HERC</span><span>Proyecto educativo STEAM · NASA HERC</span></div>
 </footer>
-
-<script src="viaje.js?v=deltaherc-dic21"></script></body></html>
+<script src="viaje.js?v=dh-1221c"></script>
+</body>
+</html>

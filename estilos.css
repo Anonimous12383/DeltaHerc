@@ -115,12 +115,6 @@ nav>a.on,nav>a:hover,.dd button:hover,.dd button.on{color:white}
 .caption{position:absolute;bottom:28px;left:0;right:0;justify-content:space-between;color:#b6c4e2;font-size:14px}
 .caption span{gap:9px}
 .caption span svg{width:17px;height:17px}
-#motion{display:grid;place-items:center;width:42px;height:42px;border-radius:100%;border:1px solid #ffffff69;background:#02051344;color:#e6eaff}
-#motion svg{width:18px;stroke-width:2.6}
-#motion:hover{background:#ffffff26}
-.play,.paused .pause{display:none}
-.paused .play{display:block}
-.paused .lunar,.paused .flight img{animation-play-state:paused}
 /* Recorrido del rover */
 #rover{padding:clamp(55px,6.5vw,118px) 0;background:linear-gradient(112deg,#0a1241fa,#0a1538dc 62%,#111f54e8);border-block:1px solid var(--line)}
 .status,.phase,.collaborate,.legal,.jump,.caption{justify-content:space-between}
@@ -152,9 +146,13 @@ nav>a.on,nav>a:hover,.dd button:hover,.dd button.on{color:white}
 #equipo{background:radial-gradient(ellipse at 27% 47%,#1725756e,transparent 54%)}
 .mission{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:8%;padding:clamp(80px,8vw,142px) 0}
 .portrait{position:relative;isolation:isolate}
-.team{width:100%;display:block;mask-image:radial-gradient(ellipse 58% 58% at 50% 40%,black 75%,transparent 100%)}
+.team{width:100%;height:auto;display:block;mask-image:radial-gradient(ellipse 58% 58% at 50% 40%,black 75%,transparent 100%)}
 .arc{position:absolute;inset:22% -5% 18%;transform:rotate(-14deg);border:1px solid #6379cd99;border-radius:50%;z-index:-1}
 .spark{width:28px;aspect-ratio:1;position:absolute;top:-13px;left:46%;color:#eb1c29}
+.portrait .spark{width:clamp(16px,1.5vw,24px);top:50%;left:50%;filter:drop-shadow(0 0 5px #e332436b);transform:translate(-50%,-50%)}
+@media(prefers-reduced-motion:reduce){
+ .portrait .spark{left:0}
+}
 .mission h2{margin:17px 0 25px}
 .mission p+p{margin-top:14px}
 .mission .plain{margin-top:24px;color:#cddfff}
@@ -307,7 +305,7 @@ footer h3{font:600 17px Figtree,Arial;margin-bottom:14px}
  .orbital{width:128%;top:-5%;right:0;bottom:auto}
  .flight{width:clamp(130px,41vw,235px);left:41%;top:clamp(65px,23vw,148px)}
  .caption{position:static;margin:28px auto 26px;line-height:1.4;font-size:13px}
- .caption span{gap:6px;max-width:82%}
+ .caption span{gap:6px}
  .intro{padding:16px 0 0}
  .intro h1{font-size:10.8vw;line-height:1.12;margin:17px 0}
  .intro p{font-size:17px;max-width:32em}
@@ -319,7 +317,6 @@ footer h3{font:600 17px Figtree,Arial;margin-bottom:14px}
  .actions svg{width:16px}
  #rover{padding:48px 0}
  .fgrid .arrow{display:none}
- #motion{height:38px;width:38px}
  #story,.follow,#meta{font-size:16px}
  .collaborate h2{font-size:clamp(22px,6.7vw,32px)}
 }
@@ -339,5 +336,4 @@ footer h3{font:600 17px Figtree,Arial;margin-bottom:14px}
  html{scroll-behavior:auto}
  *,*:before,*:after{animation:none!important;transition:none!important}
  .orbital circle{display:none}
- #motion{display:none}
 }

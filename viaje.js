@@ -62,15 +62,64 @@ function stars(){
 stars();
 let resizeTimer;
 addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(stars,200)});
-if(home) {
-  const motion=$('#motion'), orbit=$('.orbital svg');
-  motion.addEventListener('click',()=>{
-    const paused=document.body.classList.toggle('paused');
-    const label=paused?'Reanudar animación':'Pausar animación';
-    motion.title=label;motion.setAttribute('aria-label',label);
-    if(paused)orbit.pauseAnimations();
-    else orbit.unpauseAnimations();
-  });
+if (home) {
+  const frame = $('.portrait');
+  const photo = frame.querySelector('.team');
+  const orbit = frame.querySelector('.arc');
+  const star = orbit.querySelector('.spark');
+  const header = $('header');
+  const ship = $('.flight');
+  const hero = $('#inicio');
+  const clamp = n => Math.min(1, Math.max(0, n));
+  let drawing = false;
+
+  function paintScroll() {
+    drawing = false;
+    if (reduced.matches) return;
+    // La referencia se queda quieta. Solo se mueven la foto y la órbita.
+    const box = frame.getBoundingClientRect();
+    const top = header.offsetHeight;
+    const height = Math.max(1, innerHeight - top);
+    const travel = clamp((innerHeight - box.top) / (height + box.height));
+    const center = travel * 2 - 1;
+    const entry = clamp(travel / .48);
+    const ease = 1 - (1 - entry) ** 2;
+    const lift = Math.min(box.width * .07, 42);
+    const angle = (134 + 102 * travel) * Math.PI / 180;
+    const x = Math.cos(angle) * orbit.clientWidth * .5;
+    const y = Math.sin(angle) * orbit.clientHeight * .5;
+    const departure = clamp((top - hero.getBoundingClientRect().top) / hero.offsetHeight);
+
+    photo.style.transform = `translate3d(0,${-center * lift}px,0) rotate(${center * 5}deg) scale(${.88 + ease * .12})`;
+    orbit.style.transform = `rotate(${-14 - 12 * center}deg)`;
+    star.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y}px,0) rotate(${travel * 150}deg)`;
+    ship.style.translate = `${departure * 10}% ${-departure * 18}%`;
+  }
+
+  function scheduleScroll() {
+    if (drawing || reduced.matches) return;
+    drawing = true;
+    requestAnimationFrame(paintScroll);
+  }
+
+  function syncMotion() {
+    if (reduced.matches) {
+      for (const el of [photo, orbit, star]) el.style.removeProperty('transform');
+      ship.style.removeProperty('translate');
+    } else {
+      scheduleScroll();
+    }
+  }
+
+  addEventListener('scroll', scheduleScroll, {passive:true});
+  addEventListener('resize', scheduleScroll);
+  addEventListener('pageshow', scheduleScroll);
+  reduced.addEventListener('change', syncMotion);
+  if ('ResizeObserver' in window) {
+    const layout = new ResizeObserver(scheduleScroll);
+    for (const el of [hero, frame, $('#rover')]) layout.observe(el);
+  }
+  syncMotion();
 }
 // El desplazamiento vertical queda libre para navegar en el móvil.
 for (const scene of document.querySelectorAll('.scene')) {

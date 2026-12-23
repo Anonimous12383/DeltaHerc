@@ -5,7 +5,7 @@
 <title>Delta HERC · Equipo NASA HERC</title>
 <meta name="description" content="Somos estudiantes del Colegio APEC Fernando Arturo de Meriño, en Santo Domingo. Estamos construyendo un rover para el Human Exploration Rover Challenge de la NASA.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="estilos.css?v=dh-1221d">
+<link rel="stylesheet" href="estilos.css?v=dh-jul26-4">
 <link rel="icon" href="estrella.svg" type="image/svg+xml">
 </head>
 
@@ -50,29 +50,38 @@
    </div>
    <div class="caption wrap"><span><svg class="" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 22C8 17 4.5 13.2 4.5 9a7.5 7.5 0 1 1 15 0C19.5 13.2 16 17 12 22ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Santo Domingo, República Dominicana</span></div>
   </section>
-  <div id="rover" aria-labelledby="estado" role="region">
-  <div class="schedule wrap">
-    <div class="status">
-      <div><p class="sub">Nuestro rover</p><h2 id="estado">En construcción</h2>
-      <p id="meta"></p></div>
-      <div class="clock" role="timer" aria-label="Tiempo restante">
-        <span><b>–</b>días</span><span><b>–</b>horas</span><span><b>–</b>minutos</span><span><b>–</b>segundos</span>
+  <section id="rover" aria-labelledby="estado">
+    <div class="schedule wrap">
+      <div class="status">
+        <div>
+          <p class="sub">Nuestro rover</p>
+          <h2 id="estado">En construcción</h2>
+          <p id="meta">Cuenta regresiva al <time datetime="2027-04-01">1 de abril de 2027</time></p>
+        </div>
+        <div class="clock" role="timer" aria-label="Tiempo restante">
+          <span><b>–</b>días</span><span><b>–</b>horas</span><span><b>–</b>minutos</span><span><b>–</b>segundos</span>
+        </div>
+      </div>
+      <div class="road">
+        <div class="horizon" aria-hidden="true"><canvas id="terrain"></canvas></div>
+        <div class="track">
+          <div class="elapsed"></div>
+          <div class="traveller">
+            <img src="rover-delta.png" alt="Rover de exploración sosteniendo la bandera de Delta HERC" class="buggy" width="1254" height="1254" draggable="false">
+          </div>
+        </div>
+        <div class="stops" role="group" aria-label="Etapas del rover, de julio de 2026 a abril de 2027"></div>
+      </div>
+      <div class="phase">
+        <div id="story" aria-live="polite" aria-atomic="true">
+          <div class="stage-date"><time id="chosen"></time><button id="today" type="button" hidden>Volver a hoy</button></div>
+          <h3 id="stage-name"></h3>
+          <p id="stage-copy"></p>
+        </div>
+        <a class="follow" href="diseno.html">Diseño y manufactura <svg class="arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
     </div>
-    <div class="road">
-      <div class="track"><div class="elapsed"></div>
-      <svg class="buggy" viewBox="0 0 76 46" aria-hidden="true" stroke="#eef5ff" stroke-width="2.4" fill="#071431" stroke-linejoin="round">
-      <path d="M9 29L16 19H27L33 10H50L58 18L68 21V30H9Z" fill="#2155bb"/>
-      <path d="M32 18L35 13H48L52 18Z" fill="#06132f" stroke="none"/>
-      <path d="M20 18V3" stroke="#ff4b52"/><path d="M21 3h13l-3 3 3 3H21Z" stroke="none" fill="#ff4b52"/>
-      <path d="M15 34L26 26L38 34L50 26L61 34" fill="none"/>
-      <circle cx="15" cy="35" r="7"/><circle cx="38" cy="35" r="7"/><circle cx="61" cy="35" r="7"/></svg></div>
-      <div class="stops" aria-label="Plan de trabajo por mes"></div>
-    </div>
-    <div class="phase"><p id="story" aria-live="polite"></p>
-    <a class="follow" href="diseno.html">Diseño y manufactura <svg class="arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-  </div>
-</div>
+  </section>
 
   <section id="equipo">
    <div class="wrap mission">
@@ -107,6 +116,6 @@
   <div class="legal"><span>© 2026 Delta HERC</span><span>NASA Human Exploration Rover Challenge</span></div>
  </div>
 </footer>
-<script src="viaje.js?v=dh-1221d"></script>
+<script src="viaje.js?v=dh-jul26-4"></script>
 </body>
 </html>

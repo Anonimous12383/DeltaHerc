@@ -186,54 +186,184 @@ for (const group of document.querySelectorAll('.topics')) {
     if(e.key === 'Escape') select(null);
   });
 }
-// Plan del rover. Fechas locales de Santo Domingo, en formato AAAA-MM-DD.
+// Plan mensual. Se usa la hora de Santo Domingo, sin depender de la zona del visitante.
 const metaRover = '2027-04-01';
 const planRover = [
- ['2026-12-18','Dic','Diseño','¿Qué piezas necesitamos fabricar y cuáles podemos conseguir aquí? Empezamos por revisar los planos y la lista de materiales.'],
- ['2027-01-01','Ene','Fabricación','Queremos llevar los planos al taller y comprobar las medidas de las piezas antes de unirlas.'],
- ['2027-02-01','Feb','Montaje','El siguiente paso es armar el chasis, montar las ruedas y comprobar que podamos girar y frenar sin problemas.'],
- ['2027-03-01','Mar','Pruebas','La idea es probar el rover en terreno irregular, anotar dónde se atasca y volver al taller con una lista de ajustes.'],
- [metaRover,'Abr','Meta de abril','Nuestro objetivo es tener el rover armado y probado. Aquí compartiremos cómo nos fue.']
-].map(([date,month,title,text])=>({time: Date.parse(date+'T00:00:00-04:00'),month,title,text}));
-function tiempoRover(now){
- const start=planRover[0].time, end=planRover[4].time;
- const seconds=Math.max(0,Math.ceil((end-now)/1000));
- const step=Math.max(0,planRover.filter(item=>now>=item.time).length-1);
- const next=planRover[step+1], here=planRover[step].time;
- const fraction=next?Math.max(0,(now-here)/(next.time-here)):0;
- return {step,position:25*(step+fraction),parts:[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60]};
+  ['2026-07-01','Julio','Punto de partida','¿Qué necesita un rover para avanzar sobre piedras y arena? Esa es la primera pregunta de nuestro recorrido.'],
+  ['2026-08-01','Agosto','El equipo','Construir el rover también implica conseguir materiales, llevar las cuentas y documentar lo que hacemos. Así se conectan nuestros seis equipos.'],
+  ['2026-09-01','Septiembre','El terreno','Una rueda que gira bien en el piso del taller puede patinar en la arena. El tipo de suelo nos da pistas sobre la forma y el agarre que necesitamos.'],
+  ['2026-10-01','Octubre','Primeros bocetos','Con un dibujo a escala podemos comparar ideas y ver cuánto espacio queda para las ruedas cuando giran.'],
+  ['2026-11-01','Noviembre','Materiales','Al elegir una pieza también nos importa cuánto pesa, cuánto cuesta y si podemos reemplazarla con lo que tenemos en el taller.'],
+  ['2026-12-01','Diciembre','Diseño','¿Qué piezas necesitamos fabricar y cuáles podemos conseguir aquí? Empezamos por revisar los planos y la lista de materiales.'],
+  ['2027-01-01','Enero','Fabricación','Queremos llevar los planos al taller y comprobar las medidas de las piezas antes de unirlas.'],
+  ['2027-02-01','Febrero','Montaje','El siguiente paso es armar el chasis, montar las ruedas y comprobar que podamos girar y frenar sin problemas.'],
+  ['2027-03-01','Marzo','Pruebas','La idea es probar el rover en terreno irregular, anotar dónde se atasca y volver al taller con una lista de ajustes.'],
+  [metaRover,'Abril','Meta de abril','Nuestro objetivo es tener el rover armado y probado. Aquí compartiremos cómo nos fue.']
+].map(([date,month,title,text]) => ({
+  date, month, title, text, time:Date.parse(date+'T00:00:00-04:00')
+}));
+const lastStop = planRover.length - 1;
+const goalTime = planRover[lastStop].time;
+function tiempoRover(now) {
+  const seconds = Math.max(0, Math.ceil((goalTime - now) / 1000));
+  const step = Math.max(0, planRover.filter(item => item.time <= now).length - 1);
+  const here = planRover[step].time;
+  const next = planRover[step + 1];
+  const fraction = next ? Math.max(0,(now - here) / (next.time - here)) : 0;
+  return {step,position:100*(step + fraction)/lastStop,
+    parts:[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60]};
 }
-const panel=document.querySelector('#rover');
-if(panel){
- const digits=panel.querySelectorAll('.clock b');
- const date=new Intl.DateTimeFormat('es-DO',{day:'numeric',month:'long',year:'numeric',timeZone:'America/Santo_Domingo'}).format(planRover[4].time);
- let last=-1;
- function show(i){
-   const item=planRover[i];
-   const title=document.createElement('strong');
-   title.textContent=item.title;
-   panel.querySelector('#story').replaceChildren(title,document.createTextNode(item.text));
-   buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
- }
- const buttons=planRover.map((item,i)=>{
-   const b=document.createElement('button');
-   b.textContent=['18 dic','Ene','Feb','Mar','Abr'][i];
-   b.setAttribute('aria-label',item.month+' · '+item.title);
-   b.addEventListener('click',()=>show(i));
-   panel.querySelector('.stops').append(b);
-   return b;
- });
- function update(){
-   const {step,position,parts}=tiempoRover(Date.now());
-   panel.style.setProperty('--at',position+'%');
-   digits.forEach((b,i)=>{const val=String(parts[i]).padStart(2,'0');if(b.textContent!==val)b.textContent=val});
-   if(step!==last){
-     last=step;
-     buttons.forEach((b,i)=>i===step?b.setAttribute('aria-current','date'):b.removeAttribute('aria-current'));
-     panel.querySelector('#estado').textContent=step===4?'Nuestro rover':'En construcción';
-     panel.querySelector('#meta').textContent=step===4?'Fin del calendario previsto · '+date:'Cuenta regresiva al '+date;
-     show(step);
-   }
- }
- update();setInterval(update,1000);
+
+const panel = $('#rover');
+if (panel) {
+  const digits = [...panel.querySelectorAll('.clock b')];
+  const stops = $('.stops');
+  const road = $('.road');
+  const today = $('#today');
+  let current = -1, selected = -1;
+  let position = 0;
+  const buttons = planRover.map((item,i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label',item.month+' de '+item.date.slice(0,4)+' · '+item.title);
+    button.setAttribute('aria-controls','story');
+    button.textContent = item.month.slice(0,3);
+    const end = document.createElement('span');
+    const year = (i === 0 || i === lastStop) ? ' '+item.date.slice(0,4) : '';
+    end.textContent = item.month.slice(3)+year;
+    button.append(end);
+    button.addEventListener('click', () => show(i));
+    stops.append(button);
+    return button;
+  });
+  road.style.setProperty('--months',buttons.length);
+  function move() {
+    // El marcador azul indica la fecha real incluso al consultar otro mes.
+    const target = selected === current ? position : 100*selected/lastStop;
+    road.style.setProperty('--vehicle',target+'%');
+  }
+  function show(index) {
+    if (index === selected) return;
+    const item = planRover[index];
+    const first = selected === -1;
+    selected = index;
+    move();
+    for (const [i,button] of buttons.entries()) {
+      button.setAttribute('aria-pressed',String(i === index));
+    }
+    $('#chosen').dateTime = item.date.slice(0,7);
+    $('#chosen').textContent = item.month+' de '+item.date.slice(0,4);
+    $('#stage-name').textContent = item.title;
+    $('#stage-copy').textContent = item.text;
+    today.hidden = selected === current;
+    if (!first && !reduced.matches && $('#stage-name').animate) {
+      for (const el of [$('#stage-name'),$('#stage-copy')]) {
+        el.getAnimations().forEach(a => a.cancel());
+        el.animate([{transform:'translateY(6px)',opacity:.45},{transform:'translateY(0)',opacity:1}],
+          {duration:280,easing:'ease-out'});
+      }
+    }
+  }
+  today.addEventListener('click', () => {
+    show(current);
+    buttons[current].focus({preventScroll:true});
+  });
+  stops.addEventListener('keydown', event => {
+    const i = buttons.indexOf(event.target);
+    if (i < 0) return;
+    const dest = {ArrowRight:Math.min(i+1,lastStop),ArrowLeft:Math.max(i-1,0),Home:0,End:lastStop}[event.key];
+    if (dest === undefined) return;
+    event.preventDefault();
+    buttons[dest].focus({preventScroll:true});
+    show(dest);
+  });
+  function update() {
+    const {step,position:at,parts} = tiempoRover(Date.now());
+    position = at;
+    digits.forEach((el,i) => {
+      const value = String(parts[i]).padStart(2,'0');
+      if (el.textContent !== value) el.textContent = value;
+    });
+    road.style.setProperty('--at',at+'%');
+    if (step !== current) {
+      const follow = selected === current;
+      current = step;
+      for (const [i,b] of buttons.entries()) {
+        b.classList.toggle('past',i < step);
+        if(i === step) b.setAttribute('aria-current','date');
+        else b.removeAttribute('aria-current');
+      }
+      const end = step === lastStop;
+      $('#estado').textContent = end ? 'Nuestro rover' : 'En construcción';
+      $('#meta').firstChild.textContent = end ? 'Fin del calendario previsto · ' : 'Cuenta regresiva al ';
+      if (follow) show(step);
+      today.hidden = selected === current;
+    }
+    if (selected === current) move();
+  }
+  update();
+  setInterval(update,1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
+  requestAnimationFrame(() => requestAnimationFrame(() => road.classList.add('ready')));
+}
+
+// Relieve de la pista. Se dibuja una vez y se ajusta al cambiar el tamaño.
+const terrain = $('#terrain');
+if (terrain) {
+  function drawTerrain() {
+    const w = terrain.clientWidth, h = terrain.clientHeight;
+    if (!w || !h) return;
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    terrain.width = Math.round(w * ratio);
+    terrain.height = Math.round(h * ratio);
+    const ctx = terrain.getContext('2d');
+    ctx.scale(ratio,ratio);
+    const tau = 2 * Math.PI;
+    const cols = Math.ceil(w/22), rows = 22;
+    // Líneas de nivel en perspectiva, con las crestas más altas hacia los extremos.
+    function point(i,j) {
+      const depth = j / rows;
+      const t = i / cols;
+      const x = (t-.5) * (1+.56*depth) + .5;
+      const ridge = (m,s) => Math.exp(-(((t-m) / s)**2));
+      const height = .2 + .32*ridge(.17+.07*depth,.09) + .39*ridge(.91-.06*depth,.115)
+        + .13*ridge(.39,.085) + .18*ridge(-.03,.11);
+      const ripple = .035*Math.sin(tau*(6*t+.84*depth))+.018*Math.sin(tau*(14*t-.76*depth))
+        + .008*Math.cos(tau*(26*t+.5*depth));
+      return [x*w,h*(1 - (height+ripple)*(1-depth)**1.4 - .025*(1-depth))];
+    }
+    const grid = Array.from({length:rows+1},(_,j) =>
+      Array.from({length:cols+1},(_,i) => point(i,j)));
+    const tint = ctx.createLinearGradient(0,h*.25,0,h);
+    tint.addColorStop(0,'rgba(60,109,226,.24)');
+    tint.addColorStop(1,'rgba(14,49,139,.03)');
+    ctx.beginPath();
+    for (const p of grid[0]) ctx.lineTo(...p);
+    ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle=tint;ctx.fill();
+    ctx.lineWidth = .85;
+    grid.forEach((points,j) => {
+      ctx.beginPath();
+      for (const p of points) ctx.lineTo(...p);
+      ctx.strokeStyle='rgba(115,165,255,'+(j===0 ? .51 : .24*(1-j/rows))+')';
+      ctx.stroke();
+    });
+    ctx.beginPath();
+    for (let i=0;i<=cols;i++) {
+      ctx.moveTo(...grid[0][i]);
+      for (const row of grid) ctx.lineTo(...row[i]);
+    }
+    ctx.strokeStyle='rgba(95,144,236,.17)';ctx.stroke();
+    // Estrellas estáticas para no distraer de la cuenta atrás.
+    for (let k=1;k<=Math.round(w/12);k++) {
+      const x = (k*.61803398875%1)*w;
+      const y = ((Math.sin(59*k)+1)*.38+.025)*h;
+      if(y>grid[0][Math.round(x/w*cols)][1]-5) continue;
+      ctx.beginPath();
+      ctx.arc(x,y,k%7===0?1.15:.65,0,tau);
+      ctx.fillStyle = 'rgba(194,218,255,'+(.18+(k%6)*.09)+')';ctx.fill();
+    }
+  }
+  drawTerrain();
+  if ('ResizeObserver' in window) new ResizeObserver(drawTerrain).observe(terrain);
+  else addEventListener('resize',drawTerrain);
 }

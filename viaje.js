@@ -34,19 +34,24 @@ const sections = ['inicio','rover','equipo','contacto'];
 let previous;
 function highlight(){
   const id = home ? sections.filter(key=>document.getElementById(key).getBoundingClientRect().top<=innerHeight*.38).pop() || 'inicio' : $('.area').id;
-  const active = home && Math.ceil(scrollY+innerHeight)>=document.documentElement.scrollHeight-1 ? 'contacto' : id;
+  const bottom = Math.ceil(scrollY+innerHeight)>=document.documentElement.scrollHeight-1;
+  const missionTarget = home && location.hash === '#equipo' && id === 'equipo' &&
+    $('#equipo').getBoundingClientRect().top >= $('header').offsetHeight - 2;
+  const reachedContact = bottom || $('#contacto').getBoundingClientRect().top <= $('header').offsetHeight + 2;
+  const active = reachedContact && !missionTarget && (home || location.hash==='#contacto') ? 'contacto' : id;
   if(previous===active) return;
   previous=active;
   for(const a of nav.querySelectorAll('a')){
-    const on = a.getAttribute('href')===(home?'#'+active:active+'.html');
+    const on = a.getAttribute('href')===(home || active==='contacto' ? '#'+active : active+'.html');
     a.classList.toggle('on',on);
-    if(on)a.setAttribute('aria-current',home?'location':'page');
+    if(on)a.setAttribute('aria-current',home || active==='contacto' ? 'location':'page');
     else a.removeAttribute('aria-current');
   }
-  trigger.classList.toggle('on',!home);
+  trigger.classList.toggle('on', !home && active!=='contacto');
 }
 addEventListener('scroll',highlight,{passive:true});
 addEventListener('resize',highlight);
+addEventListener('hashchange',highlight);
 highlight();
 
 const sky=$('#sky'), ctx=sky.getContext('2d');
@@ -195,10 +200,10 @@ const planRover = [
   ['2026-10-01','Octubre','Primeros bocetos','Con un dibujo a escala podemos comparar ideas y ver cuánto espacio queda para las ruedas cuando giran.'],
   ['2026-11-01','Noviembre','Materiales','Al elegir una pieza también nos importa cuánto pesa, cuánto cuesta y si podemos reemplazarla con lo que tenemos en el taller.'],
   ['2026-12-01','Diciembre','Diseño','¿Qué piezas necesitamos fabricar y cuáles podemos conseguir aquí? Empezamos por revisar los planos y la lista de materiales.'],
-  ['2027-01-01','Enero','Fabricación','Queremos llevar los planos al taller y comprobar las medidas de las piezas antes de unirlas.'],
-  ['2027-02-01','Febrero','Montaje','El siguiente paso es armar el chasis, montar las ruedas y comprobar que podamos girar y frenar sin problemas.'],
-  ['2027-03-01','Marzo','Pruebas','La idea es probar el rover en terreno irregular, anotar dónde se atasca y volver al taller con una lista de ajustes.'],
-  [metaRover,'Abril','Meta de abril','Nuestro objetivo es tener el rover armado y probado. Aquí compartiremos cómo nos fue.']
+  ['2027-01-01','Enero','Fabricación y montaje','En el taller vamos a fabricar las piezas, armar el chasis y montar las ruedas para dejar el rover listo para las pruebas de febrero.'],
+  ['2027-02-01','Febrero','Pruebas y envío','Probaremos el rover en terreno irregular para ver cómo gira, frena y supera los obstáculos. Después de los últimos ajustes, lo enviaremos ese mismo mes.'],
+  ['2027-03-01','Marzo','Preparativos del viaje','En marzo nos toca coordinar el viaje y revisar juntos qué necesita llevar cada integrante del equipo.'],
+  [metaRover,'Abril','Viaje a la NASA','En abril tenemos previsto viajar a la sede de la NASA para participar en el Human Exploration Rover Challenge.']
 ].map(([date,month,title,text]) => ({
   date, month, title, text, time:Date.parse(date+'T00:00:00-04:00')
 }));
@@ -294,8 +299,17 @@ if (panel) {
         else b.removeAttribute('aria-current');
       }
       const end = step === lastStop;
-      $('#estado').textContent = end ? 'Nuestro rover' : 'En construcción';
-      $('#meta').firstChild.textContent = end ? 'Fin del calendario previsto · ' : 'Cuenta regresiva al ';
+      // El estado sigue el mes actual aunque se consulte otra etapa.
+      const status = {
+        '2027-02-01':'Pruebas y envío',
+        '2027-03-01':'Rumbo a la NASA',
+        [metaRover]:'Viaje previsto'
+      };
+      $('#estado').textContent = status[planRover[step].date] || 'En construcción';
+      $('#meta').firstChild.textContent = end ? 'Visita a la NASA en ' : 'Cuenta regresiva al ';
+      const label = $('#meta time');
+      label.dateTime = end ? metaRover.slice(0,7) : metaRover;
+      label.textContent = end ? 'abril de 2027' : '1 de abril de 2027';
       if (follow) show(step);
       today.hidden = selected === current;
     }
